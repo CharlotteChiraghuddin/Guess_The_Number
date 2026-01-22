@@ -1,0 +1,152 @@
+/* -----------------------------------
+   GLOBAL LO-FI AESTHETIC
+----------------------------------- */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Raleway", sans-serif;
+    background: #1a1a1a;
+    color: #f2e9d8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+
+    /* subtle lo-fi grain */
+    background-image: url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+}
+
+/* Centers all content nicely */
+.page-wrapper {
+    width: 100%;
+    max-width: 750px;
+    padding: 40px 20px;
+    margin-top: 40px;
+}
+
+/* -----------------------------------
+   CARD / CONTAINER
+----------------------------------- */
+
+.card {
+    background: rgba(40, 40, 40, 0.85);
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+}
+
+/* -----------------------------------
+   HEADINGS
+----------------------------------- */
+
+h1, h2, h3 {
+    margin-top: 0;
+    color: #f7d9b7;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* -----------------------------------
+   BUTTONS (lo-fi warm tones)
+----------------------------------- */
+
+button {
+    border: none;
+    margin: 10px;
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-weight: 500;
+
+    background: #f2c48d;
+    color: #3b2f2f;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+button:hover {
+    background: #ffd7a8;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Return Home button (lo-fi muted) */
+.return-home {
+    margin-top: 25px;
+    display: inline-block;
+}
+
+.return-home button {
+    background: #c9b6a6;
+    color: #2b2523;
+}
+
+.return-home button:hover {
+    background: #e3d5c3;
+}
+
+/* -----------------------------------
+   INPUTS (lo-fi soft beige)
+----------------------------------- */
+
+input[type="text"],
+input[type="number"] {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #6b5e55;
+    background: #f2e9d8;
+    color: #2b2523;
+    font-size: 1rem;
+    width: 220px;
+    margin-bottom: 18px;
+    transition: 0.25s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #f2c48d;
+    box-shadow: 0 0 8px rgba(242, 196, 141, 0.4);
+}
+
+/* -----------------------------------
+   HISTORY LIST (lo-fi sticky notes)
+----------------------------------- */
+
+.history-entry {
+    background: #2b2b2b;
+    padding: 12px 16px;
+    margin: 12px auto;
+    border-radius: 10px;
+    width: 90%;
+    border-left: 4px solid #f2c48d;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    text-align: left;
+    color: #f2e9d8;
+}
+
+/* -----------------------------------
+   LINKS
+----------------------------------- */
+
+a {
+    text-decoration: none;
+    font-weight:600;
+    font-size:1.2rem;
+    color:white;
+}
+
+.flash-messages {
+    list-style-type: none;
+  transition: opacity 1s ease;
+
+}
+.flash-messages.fade-out {
+  opacity: 0;
+}

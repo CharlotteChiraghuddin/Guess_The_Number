@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+
+<h1>Guess the Number</h1>
+
+<form action="{{ url_for('game.start_game') }}" method="POST">
+  <label for="round_limit">Choose number of rounds:</label>
+  <select name="round_limit" id="round_limit">
+    <option value="5">5 rounds</option>
+    <option value="10" selected>10 rounds</option>
+    <option value="15">15 rounds</option>
+  </select>
+  <button type="submit">Start Game</button>
+</form>
+<h2>Continue Playing</h2>
+{% set in_progress = games | selectattr("status", "equalto", "in_progress") | list %}
+{% if in_progress %}
+    <ul>
+    {% for g in in_progress %}
+        <li>
+            Game {{ g.id }} — Started {{ g.start_time }}
+            <a href="{{ url_for('game.play_game', game_id=g.id) }}" class="button">Resume</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No games currently in progress.</p>
+{% endif %}
+
+
+<h2>Lost Games</h2>
+{% set lost = games | selectattr("status", "equalto", "lost") | list %}
+{% if lost %}
+    <ul>
+    {% for g in lost %}
+        <li>
+            Game {{ g.id }} — Secret was {{ g.secret_number }}
+            <a href="{{ url_for('game.view_game_details', game_id=g.id) }}" class="button">View Details</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No lost games.</p>
+{% endif %}
+
+
+<h2>Won Games</h2>
+{% set won = games | selectattr("status", "equalto", "won") | list %}
+{% if won %}
+    <ul>
+    {% for g in won %}
+        <li>
+            Game {{ g.id }} — Completed {{ g.end_time }}
+            <a href="{{ url_for('game.view_game_details', game_id=g.id) }}" class="button">View</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No games won yet.</p>
+{% endif %}
+</body>
+</html>

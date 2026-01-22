@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+
+{% if error %}
+    <h2>{{ error }}</h2>
+{% else %}
+    <h1>Rounds for Game</h1>
+
+    {% for r in rounds %}
+        <p>
+            Guess: {{ r.guess }},
+            Exact: {{ r.exact }},
+            Partial: {{ r.partial }},
+            Time: {{ r.timestamp }}
+        </p>
+    {% endfor %}
+{% endif %}
+<a href="{{ url_for('home') }}">Return Home</a>
+</body>
+</html>

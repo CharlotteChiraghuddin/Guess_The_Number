@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Over — You Lost</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>❌ Game Over</h1>
+        <p>You've used all {{ game.round_limit }} rounds without guessing the secret number.</p>
+        <p>The correct number was: <strong>{{ game.secret_number }}</strong></p>
+
+        <h2>Your Guess History</h2>
+        {% if game.rounds %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Round</th>
+                        <th>Guess</th>
+                        <th>Exact</th>
+                        <th>Partial</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in game.rounds %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ r.guess }}</td>
+                        <td>{{ r.exact }}</td>
+                        <td>{{ r.partial }}</td>
+                        <td>{{ r.timestamp }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No guesses recorded.</p>
+        {% endif %}
+
+        <div class="actions">
+            <form action="{{ url_for('game.start_game') }}" method="POST">
+                <input type="hidden" name="round_limit" value="{{ game.round_limit }}">
+                <button type="submit">Play Again</button>
+            </form>
+            <a href="{{ url_for('game.home') }}" class="button secondary">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

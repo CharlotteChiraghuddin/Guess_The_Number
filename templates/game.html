@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+
+<h1>Guess the Number</h1>
+<h2>Rounds Left: {{ game.round_limit - game.rounds|length }}</h2>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul class="flash-messages">
+      {% for msg in messages %}
+        <li>{{ msg }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+<form action="{{ url_for('game.make_guess', game_id=game.id) }}" method="POST">
+    <input type="text" name="guess" maxlength="4" required>
+    <button type="submit">Submit Guess</button>
+</form>
+
+<h2>Guess History</h2>
+
+{% if game.rounds %}
+    <ul>
+    {% for r in game.rounds %}
+        <li>
+            Guess: {{ r.guess }} —
+            Exact: {{ r.exact }} —
+            Partial: {{ r.partial }} —
+            Time: {{ r.timestamp }}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No guesses yet.</p>
+{% endif %}
+
+<a href="{{ url_for('game.home') }}">Return Home</a>
+</body>
+<!--Make flash messages disappear afterwards-->
+<script>
+  setTimeout(function() {
+    const flash = document.querySelector('.flash-messages');
+    if (flash) {
+      flash.classList.add('fade-out');
+    }
+  }, 2000);
+</script>
+</html>
